@@ -1,0 +1,21 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/TestTrack.tscn" id="1_track"]
+[ext_resource type="PackedScene" path="res://scenes/bike/DirtBike.tscn" id="2_bike"]
+[ext_resource type="Script" path="res://scripts/camera/chase_camera.gd" id="3_cam"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="4_hud"]
+
+[node name="Main" type="Node3D"]
+
+[node name="TestTrack" parent="." instance=ExtResource("1_track")]
+
+[node name="DirtBike" parent="." instance=ExtResource("2_bike")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 6)
+
+[node name="ChaseCamera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.939693, 0.34202, 0, -0.34202, 0.939693, 0, 3.25, 11.4)
+current = true
+script = ExtResource("3_cam")
+target_path = NodePath("../DirtBike")
+
+[node name="HUD" parent="." instance=ExtResource("4_hud")]

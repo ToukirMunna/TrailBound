@@ -1,0 +1,149 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_hud"]
+[ext_resource type="Script" path="res://scripts/ui/tachometer_gauge.gd" id="2_gauge"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="BottomLeft" type="VBoxContainer" parent="."]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 22.0
+offset_top = -126.0
+offset_right = 230.0
+offset_bottom = -18.0
+grow_vertical = 0
+theme_override_constants/separation = 2
+
+[node name="Tachometer" type="Control" parent="BottomLeft"]
+custom_minimum_size = Vector2(110, 52)
+layout_mode = 2
+script = ExtResource("2_gauge")
+
+[node name="SpeedLabel" type="Label" parent="BottomLeft"]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.75)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 26
+text = "0 km/h"
+
+[node name="GearLabel" type="Label" parent="BottomLeft"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.94, 0.96, 0.92)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.75)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 13
+text = "Gear 1  |  1800 RPM"
+
+[node name="TopRight" type="VBoxContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -330.0
+offset_top = 16.0
+offset_right = -18.0
+offset_bottom = 86.0
+grow_horizontal = 0
+alignment = 2
+
+[node name="ControlsHint" type="Label" parent="TopRight"]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 12
+text = "WASD / Arrows: Ride   Shift/Ctrl: Air Lean   R: Respawn"
+horizontal_alignment = 2
+
+[node name="BtnTouchToggle" type="Button" parent="TopRight"]
+layout_mode = 2
+size_flags_horizontal = 8
+focus_mode = 0
+text = "Touch UI"
+
+[node name="WipeoutBanner" type="PanelContainer" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -160.0
+offset_top = 48.0
+offset_right = 160.0
+offset_bottom = 92.0
+grow_horizontal = 2
+
+[node name="WipeoutLabel" type="Label" parent="WipeoutBanner"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Wipeout"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TouchControls" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LeftPad" type="HBoxContainer" parent="TouchControls"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -196.0
+offset_right = 216.0
+offset_bottom = -132.0
+grow_vertical = 0
+theme_override_constants/separation = 16
+
+[node name="BtnLeft" type="Button" parent="TouchControls/LeftPad"]
+custom_minimum_size = Vector2(84, 64)
+layout_mode = 2
+focus_mode = 0
+text = "LEFT"
+
+[node name="BtnRight" type="Button" parent="TouchControls/LeftPad"]
+custom_minimum_size = Vector2(84, 64)
+layout_mode = 2
+focus_mode = 0
+text = "RIGHT"
+
+[node name="RightPad" type="HBoxContainer" parent="TouchControls"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -310.0
+offset_top = -96.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/separation = 12
+
+[node name="BtnRespawn" type="Button" parent="TouchControls/RightPad"]
+custom_minimum_size = Vector2(72, 64)
+layout_mode = 2
+focus_mode = 0
+text = "RESET"
+
+[node name="BtnBrake" type="Button" parent="TouchControls/RightPad"]
+custom_minimum_size = Vector2(92, 64)
+layout_mode = 2
+focus_mode = 0
+text = "BRAKE"
+
+[node name="BtnGas" type="Button" parent="TouchControls/RightPad"]
+custom_minimum_size = Vector2(96, 64)
+layout_mode = 2
+focus_mode = 0
+text = "GAS"
