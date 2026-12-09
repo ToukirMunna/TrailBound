@@ -8,9 +8,10 @@ extends RigidBody3D
 @export var suspension_rest: float = 0.58
 @export var suspension_stiffness: float = 4200.0
 @export var suspension_damping: float = 420.0
-@export var steer_torque: float = 520.0
+@export var steer_torque: float = 235.0
 @export var upright_stiffness: float = 680.0
 @export var upright_damping: float = 130.0
+@export var yaw_damping: float = 32.0
 @export var air_pitch_torque: float = 260.0
 
 @onready var _front_ray: RayCast3D = $FrontRay
@@ -26,6 +27,7 @@ var _last_safe_transform: Transform3D
 var _safe_record_timer: float = 0.0
 var _gear: int = 1
 var _rpm: float = 1800.0
+var _smooth_steer: float = 0.0
 
 
 func _ready() -> void:
@@ -97,19 +99,22 @@ func _apply_drive_and_steering(delta: float, grounded: bool, rear_grounded: bool
 			elif forward_speed > -6.0:
 				apply_central_force(-forward * InputController.brake * engine_force * 0.45)
 
+	_smooth_steer = lerpf(_smooth_steer, InputController.steer, clampf(delta * 6.5, 0.0, 1.0))
+
 	if grounded:
 		var lateral_vel := linear_velocity.dot(right)
-		apply_central_force(-right * lateral_vel * mass * 5.5)
+		apply_central_force(-right * lateral_vel * mass * 5.0)
 
-		var speed_steer_scale := clampf(absf(forward_speed) / 4.5, 0.25, 1.0)
+		var low_speed_scale := clampf(absf(forward_speed) / 4.0, 0.22, 1.0)
+		var high_speed_scale := lerpf(1.0, 0.56, clampf(speed_kmh / max_speed_kmh, 0.0, 1.0))
 		var dir_sign := 1.0 if forward_speed >= -0.5 else -1.0
-		apply_torque(global_transform.basis.y * InputController.steer * steer_torque * speed_steer_scale * dir_sign)
+		apply_torque(global_transform.basis.y * _smooth_steer * steer_torque * low_speed_scale * high_speed_scale * dir_sign)
 	else:
 		apply_torque(right * InputController.lean * air_pitch_torque)
-		apply_torque(global_transform.basis.y * InputController.steer * steer_torque * 0.3)
+		apply_torque(global_transform.basis.y * _smooth_steer * steer_torque * 0.22)
 
-	var lean_target := InputController.steer * clampf(absf(forward_speed) / 14.0, 0.0, 0.42)
-	_visuals.update_visuals(delta, forward_speed, InputController.steer, lean_target)
+	var lean_target := _smooth_steer * clampf(absf(forward_speed) / 14.0, 0.0, 0.38)
+	_visuals.update_visuals(delta, forward_speed, _smooth_steer, lean_target)
 	_dust.emitting = rear_grounded and absf(forward_speed) > 2.5
 
 
@@ -118,7 +123,7 @@ func _apply_stabilization(_delta: float, grounded: bool) -> void:
 	var target_up := Vector3.UP
 	var tilt_axis := up.cross(target_up)
 	var stiffness := upright_stiffness if grounded else upright_stiffness * 0.28
-	apply_torque(tilt_axis * stiffness - angular_velocity * Vector3(upright_damping, 8.0, upright_damping))
+	apply_torque(tilt_axis * stiffness - angular_velocity * Vector3(upright_damping, yaw_damping, upright_damping))
 
 
 func _update_transmission_and_telemetry(_delta: float, grounded: bool) -> void:

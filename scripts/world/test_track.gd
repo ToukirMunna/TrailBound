@@ -1,6 +1,6 @@
 extends Node3D
 
-## Generates the Tier 1 stylized low-poly test playground with hills, ramps, trail pads, and trees.
+## Generates the Tier 1 stylized low-poly test playground with hills, flush wedge ramps, and trees.
 
 var _grass_mat: StandardMaterial3D
 var _dirt_mat: StandardMaterial3D
@@ -27,29 +27,30 @@ func _build_ground() -> void:
 
 
 func _build_trail_and_ramps() -> void:
-	# Main straightaway & jump line
-	_add_box_body("TrailStraight", Vector3(6.5, 0.08, 90.0), Vector3(0.0, 0.02, -35.0), Vector3.ZERO, _dirt_mat)
-	_add_ramp("RampGentle", Vector3(5.5, 1.2, 6.5), Vector3(0.0, 0.45, -24.0), -13.0)
-	_add_ramp("TabletopUp", Vector3(5.5, 1.8, 6.5), Vector3(0.0, 0.75, -52.0), -18.0)
-	_add_box_body("TabletopFlat", Vector3(5.5, 1.8, 5.5), Vector3(0.0, 0.9, -58.0), Vector3.ZERO, _dirt_mat)
-	_add_ramp("TabletopDown", Vector3(5.5, 1.8, 6.5), Vector3(0.0, 0.75, -64.0), 18.0)
+	# Main straightaway & jump line (flush wedge ramps with zero entry lip)
+	_add_box_body("TrailStraight", Vector3(6.5, 0.08, 95.0), Vector3(0.0, -0.02, -35.0), Vector3.ZERO, _dirt_mat)
+	_add_wedge_ramp("RampGentle", Vector3(5.6, 1.35, 6.5), Vector3(0.0, 0.0, -24.0), false, _dirt_mat)
+
+	_add_wedge_ramp("TabletopUp", Vector3(5.6, 2.1, 7.5), Vector3(0.0, 0.0, -52.0), false, _dirt_mat)
+	_add_box_body("TabletopFlat", Vector3(5.6, 2.1, 6.0), Vector3(0.0, 1.05, -58.75), Vector3.ZERO, _dirt_mat)
+	_add_wedge_ramp("TabletopDown", Vector3(5.6, 2.1, 7.5), Vector3(0.0, 0.0, -65.5), true, _dirt_mat)
 
 	# Return loop & rollers
-	_add_box_body("TrailLoopEast", Vector3(6.5, 0.08, 95.0), Vector3(36.0, 0.02, -35.0), Vector3.ZERO, _dirt_mat)
-	_add_box_body("TrailLoopNorth", Vector3(42.0, 0.08, 6.5), Vector3(18.0, 0.02, -80.0), Vector3.ZERO, _dirt_mat)
-	_add_box_body("TrailLoopSouth", Vector3(42.0, 0.08, 6.5), Vector3(18.0, 0.02, 10.0), Vector3.ZERO, _dirt_mat)
+	_add_box_body("TrailLoopEast", Vector3(6.5, 0.08, 95.0), Vector3(36.0, -0.02, -35.0), Vector3.ZERO, _dirt_mat)
+	_add_box_body("TrailLoopNorth", Vector3(42.0, 0.08, 6.5), Vector3(18.0, -0.02, -80.0), Vector3.ZERO, _dirt_mat)
+	_add_box_body("TrailLoopSouth", Vector3(42.0, 0.08, 6.5), Vector3(18.0, -0.02, 10.0), Vector3.ZERO, _dirt_mat)
 
 	for i in range(4):
 		var z_pos := -18.0 - float(i) * 14.0
-		_add_ramp("RollerUp_%d" % i, Vector3(5.5, 0.9, 4.5), Vector3(36.0, 0.35, z_pos), -12.0)
-		_add_ramp("RollerDown_%d" % i, Vector3(5.5, 0.9, 4.5), Vector3(36.0, 0.35, z_pos - 4.2), 12.0)
+		_add_wedge_ramp("RollerUp_%d" % i, Vector3(5.6, 0.95, 4.5), Vector3(36.0, 0.0, z_pos), false, _dirt_mat)
+		_add_wedge_ramp("RollerDown_%d" % i, Vector3(5.6, 0.95, 4.5), Vector3(36.0, 0.0, z_pos - 4.5), true, _dirt_mat)
 
 
 func _build_hills_and_trees() -> void:
-	# Big climbable hill on the west side
-	_add_ramp("WestHillUp", Vector3(24.0, 6.0, 26.0), Vector3(-32.0, 2.2, -32.0), -16.0, _grass_mat)
-	_add_box_body("WestHillTop", Vector3(24.0, 6.0, 14.0), Vector3(-32.0, 3.0, -50.0), Vector3.ZERO, _grass_mat)
-	_add_ramp("WestHillDown", Vector3(24.0, 6.0, 22.0), Vector3(-32.0, 2.2, -66.0), 16.0, _grass_mat)
+	# Big climbable hill on the west side (flush wedge slopes)
+	_add_wedge_ramp("WestHillUp", Vector3(24.0, 5.5, 24.0), Vector3(-32.0, 0.0, -30.0), false, _grass_mat)
+	_add_box_body("WestHillTop", Vector3(24.0, 5.5, 14.0), Vector3(-32.0, 2.75, -49.0), Vector3.ZERO, _grass_mat)
+	_add_wedge_ramp("WestHillDown", Vector3(24.0, 5.5, 24.0), Vector3(-32.0, 0.0, -68.0), true, _grass_mat)
 
 	var tree_spots := [
 		Vector3(-12, 0, -14), Vector3(-14, 0, -45), Vector3(16, 0, -25),
@@ -60,8 +61,57 @@ func _build_hills_and_trees() -> void:
 		_add_tree("Tree_%d" % i, tree_spots[i])
 
 
-func _add_ramp(node_name: String, size: Vector3, pos: Vector3, pitch_deg: float, mat: StandardMaterial3D = _dirt_mat) -> void:
-	_add_box_body(node_name, size, pos, Vector3(deg_to_rad(pitch_deg), 0.0, 0.0), mat)
+func _add_wedge_ramp(node_name: String, size: Vector3, pos: Vector3, flip_z: bool, mat: StandardMaterial3D) -> void:
+	var hx := size.x * 0.5
+	var hy := size.y
+	var hz := size.z * 0.5
+	var z_low := -hz if flip_z else hz
+	var z_high := hz if flip_z else -hz
+
+	var verts := PackedVector3Array([
+		Vector3(-hx, 0.0, z_low), Vector3(hx, 0.0, z_low),
+		Vector3(-hx, 0.0, z_high), Vector3(hx, 0.0, z_high),
+		Vector3(-hx, hy, z_high), Vector3(hx, hy, z_high)
+	])
+
+	var body := StaticBody3D.new()
+	body.name = node_name
+	body.position = pos
+	add_child(body)
+
+	var col := CollisionShape3D.new()
+	var shape := ConvexPolygonShape3D.new()
+	shape.points = verts
+	col.shape = shape
+	body.add_child(col)
+
+	var mi := MeshInstance3D.new()
+	mi.mesh = _build_wedge_mesh(hx, hy, z_low, z_high, flip_z)
+	mi.material_override = mat
+	body.add_child(mi)
+
+
+func _build_wedge_mesh(hx: float, hy: float, z_low: float, z_high: float, flip_z: bool) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var fl := Vector3(-hx, 0.0, z_low)
+	var fr := Vector3(hx, 0.0, z_low)
+	var bl := Vector3(-hx, 0.0, z_high)
+	var br := Vector3(hx, 0.0, z_high)
+	var tl := Vector3(-hx, hy, z_high)
+	var tr := Vector3(hx, hy, z_high)
+
+	var tris: Array[Vector3] = [
+		fl, fr, tr, fl, tr, tl,
+		bl, tl, tr, bl, tr, br,
+		fl, tl, bl, fr, br, tr
+	]
+	if flip_z:
+		tris.reverse()
+	for v in tris:
+		st.add_vertex(v)
+	st.generate_normals()
+	return st.commit()
 
 
 func _add_box_body(node_name: String, size: Vector3, pos: Vector3, rot: Vector3, mat: StandardMaterial3D) -> void:
