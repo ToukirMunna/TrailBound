@@ -7,13 +7,10 @@
 
 ### 2. Context Updates
 - `ARCHITECTURE.md`: Update ONLY on structural changes (new autoloads, scene subsystems, addons like `Terrain3D`, export targets, or folder changes).
-- `LOGS.md`: **DO NOT read `LOGS.md`** at the start of a conversation or before updating it. On EVERY implemented change or fix (never on pure Q&A/discussion), prepend a **strictly 2-line** entry at the top of `LOGS.md` (below `# Project Logs`) without reading the rest of the file:
-  `[YYYY-MM-DD HH:MM AM/PM]`
-  `<Summary of changes in a few sentences.>`
 
 ### 3. Git & GitHub Protocol
-- Automatic Commits & Pushes: Automatically `git add`, `git commit`, and `git push` after completing an implemented change or fix (after updating `LOGS.md` so it is included in the commit). If no `origin` remote is configured yet, commit locally and remind the user.
-- Author: `Toukir Munna <toukirahmhedmunna@gmail.com>`, default branch: `main`.
+- Automatic Commits & Pushes: Automatically `git add`, `git commit`, and `git push` every single time after completing any implemented change or fix (never on pure Q&A/discussion).
+- Author: `Toukir Munna <toukirahmhedmunna@gmail.com>`, default branch: `main`, remote: `origin`.
 
 ### 4. Architecture & Line Ceilings
 - Max **50 lines** per GDScript function body (excluding signature).

@@ -23,7 +23,6 @@ TrailBound/
 ├── .gitignore            <-- Ignores .godot/ cache and export artifacts
 ├── AGENTS.md             <-- Machine contract & coding invariants
 ├── ARCHITECTURE.md       <-- System architecture & scene/script map
-├── LOGS.md               <-- Audit history (2-line prepended entries)
 ├── README.md             <-- Project overview & Tier 1-3 roadmap
 ├── project.godot         <-- Godot 4 project configuration
 ├── reference/frames/     <-- 12 gameplay reference frames
