@@ -3,21 +3,10 @@
 [ext_resource type="Script" path="res://scripts/bike/dirt_bike.gd" id="1_bike"]
 [ext_resource type="Script" path="res://scripts/bike/bike_visuals.gd" id="2_visuals"]
 [ext_resource type="Script" path="res://scripts/bike/bike_audio.gd" id="3_audio"]
+[ext_resource type="Script" path="res://scripts/bike/bike_vfx.gd" id="4_vfx"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_chassis"]
 size = Vector3(0.5, 0.7, 1.55)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dust"]
-transparency = 1
-albedo_color = Color(0.68, 0.56, 0.42, 0.55)
-roughness = 1.0
-
-[sub_resource type="SphereMesh" id="SphereMesh_dust"]
-material = SubResource("StandardMaterial3D_dust")
-radius = 0.14
-height = 0.28
-radial_segments = 6
-rings = 4
 
 [node name="DirtBike" type="RigidBody3D"]
 mass = 115.0
@@ -34,11 +23,11 @@ shape = SubResource("BoxShape3D_chassis")
 
 [node name="FrontRay" type="RayCast3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -0.68)
-target_position = Vector3(0, -0.75, 0)
+target_position = Vector3(0, -0.82, 0)
 
 [node name="RearRay" type="RayCast3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0.68)
-target_position = Vector3(0, -0.75, 0)
+target_position = Vector3(0, -0.82, 0)
 
 [node name="VisualPivot" type="Node3D" parent="."]
 script = ExtResource("2_visuals")
@@ -46,16 +35,5 @@ script = ExtResource("2_visuals")
 [node name="BikeAudio" type="Node" parent="."]
 script = ExtResource("3_audio")
 
-[node name="DustParticles" type="CPUParticles3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0.95)
-emitting = false
-amount = 20
-lifetime = 0.55
-mesh = SubResource("SphereMesh_dust")
-direction = Vector3(0, 0.45, 1)
-spread = 22.0
-initial_velocity_min = 2.0
-initial_velocity_max = 4.2
-gravity = Vector3(0, -2.5, 0)
-scale_amount_min = 0.6
-scale_amount_max = 1.6
+[node name="BikeVFX" type="Node3D" parent="."]
+script = ExtResource("4_vfx")
