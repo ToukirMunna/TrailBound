@@ -1,5 +1,7 @@
 extends Camera3D
 
+const TerrainData = preload("res://scripts/world/terrain_data.gd")
+
 ## Multi-preset chase camera with corner banking, landing dip/shake, and terrain safety clamp.
 
 const PRESETS: Array[Dictionary] = [

@@ -1,4 +1,3 @@
-class_name RiderVisuals
 extends Node3D
 
 ## Builds and animates the stylized low-poly motocross rider.

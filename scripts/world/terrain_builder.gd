@@ -1,5 +1,6 @@
-class_name TerrainBuilder
 extends Node3D
+
+const TerrainData = preload("res://scripts/world/terrain_data.gd")
 ## Procedurally generates the faceted low-poly countryside terrain, collision, and creek water.
 
 const GRID_RES: int = 110

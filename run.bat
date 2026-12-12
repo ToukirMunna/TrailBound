@@ -17,4 +17,5 @@ pause
 exit /b 1
 
 :launch
+"%GODOT_EXE%" --headless --import --path "%~dp0." >nul 2>&1
 start "" "%GODOT_EXE%" --path "%~dp0."

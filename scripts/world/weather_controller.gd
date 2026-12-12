@@ -1,5 +1,7 @@
 extends Node3D
 
+const TerrainData = preload("res://scripts/world/terrain_data.gd")
+
 ## Cycles Sunny, Sunset, and Rainstorm presets with smooth sky, fog, and particle transitions.
 
 const TRANSITION_DURATION: float = 2.5

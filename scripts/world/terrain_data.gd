@@ -1,4 +1,3 @@
-class_name TerrainData
 extends RefCounted
 ## Deterministic mathematical terrain heightfield and closed countryside trail loop.
 

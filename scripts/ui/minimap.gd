@@ -1,5 +1,7 @@
 extends Control
 
+const TerrainData = preload("res://scripts/world/terrain_data.gd")
+
 ## Live square countryside minimap driven strictly by TerrainData and GameEvents.
 
 const MAP_PADDING: float = 16.0

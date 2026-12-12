@@ -1,4 +1,3 @@
-class_name BikeTransmission
 extends RefCounted
 
 ## 5-gear motocross transmission with powerband torque curve and airborne revving.

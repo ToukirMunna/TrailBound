@@ -1,5 +1,6 @@
-class_name FoliageScatter
 extends Node3D
+
+const TerrainData = preload("res://scripts/world/terrain_data.gd")
 ## Deterministic low-poly trees, wind-swaying grass, wildflowers, and mossy boulders.
 
 const RNG_SEED: int = 42111

@@ -1,4 +1,6 @@
 extends Node3D
+
+const TerrainData = preload("res://scripts/world/terrain_data.gd")
 ## Trail checkpoint flag gates, active beacon guidance, and lap/split timer.
 
 const FLAG_OFFSET_X: float = 4.4

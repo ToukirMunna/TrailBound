@@ -1,4 +1,6 @@
 extends Node3D
+
+const TerrainData = preload("res://scripts/world/terrain_data.gd")
 ## World landmarks: wooden bridge, countryside farmstead, distant mountains, and clouds.
 
 const WINDOW_GLOW: Color = Color(1.0, 0.84, 0.48)

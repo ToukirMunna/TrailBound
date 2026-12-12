@@ -1,5 +1,7 @@
 extends Node3D
 
+const RiderVisuals = preload("res://scripts/bike/rider_visuals.gd")
+
 ## Builds and animates the stylized low-poly dirt bike, suspension, lights, and rider.
 
 const WHEEL_RADIUS: float = 0.34

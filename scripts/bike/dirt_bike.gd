@@ -1,5 +1,9 @@
 extends RigidBody3D
 
+const BikeTransmission = preload("res://scripts/bike/bike_transmission.gd")
+const BikeStunts = preload("res://scripts/bike/bike_stunts.gd")
+const TerrainData = preload("res://scripts/world/terrain_data.gd")
+
 ## Raycast-suspension motocross controller with transmission, stunts, and surface traction.
 
 const SURFACE_PROFILES: Dictionary = {

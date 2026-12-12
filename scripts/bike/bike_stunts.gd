@@ -1,4 +1,3 @@
-class_name BikeStunts
 extends RefCounted
 
 ## Tracks motocross air time, drift streaks, and wheelies and emits stunt events.
