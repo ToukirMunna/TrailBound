@@ -3,17 +3,17 @@ extends Node3D
 
 const TerrainData = preload("res://scripts/world/terrain_data.gd")
 
-const RADIUS: float = 50.0
-const UPDATE_STEP: float = 7.0
+const RADIUS: float = 38.0
+const UPDATE_STEP: float = 10.0
 const WORLD_LIMIT: float = TerrainData.WORLD_HALF_SIZE - 4.0
 const TRAIL_CLEAR: float = TerrainData.TRAIL_HALF_WIDTH + 0.25
 const WATER_CLEAR: float = TerrainData.WATER_LEVEL + 0.35
 const MIN_NORMAL_Y: float = 0.78
 
-const GRASS_CELL: float = 1.54
-const MAX_GRASS: int = 3300
-const FLOWER_CELL: float = 4.45
-const MAX_FLOWERS: int = 420
+const GRASS_CELL: float = 1.95
+const MAX_GRASS: int = 1250
+const FLOWER_CELL: float = 5.4
+const MAX_FLOWERS: int = 180
 
 const ROOT_COL: Color = Color("#1A3B0E")
 const TIP_COL: Color = Color("#4B8A1E")
@@ -76,12 +76,12 @@ func _populate_grid(
 				continue
 			if not _is_valid_meadow(wx, wz):
 				continue
-			var h: float = TerrainData.get_height(wx, wz)
-			var n: Vector3 = TerrainData.get_normal(wx, wz)
+			var h: float = TerrainData.get_fast_height(wx, wz)
+			var n: Vector3 = TerrainData.get_fast_normal(wx, wz)
 			if h <= WATER_CLEAR or n.y < MIN_NORMAL_Y:
 				continue
 			var yaw: float = _hash01(gx, gz, salt + 2) * TAU
-			var s_xz: float = lerpf(0.84, 1.32, _hash01(gx, gz, salt + 3))
+			var s_xz: float = lerpf(0.84, 1.32, _hash01(gx, gz, salt + 3)) * (1.0 if is_flower else 1.25)
 			var s_y: float = lerpf(0.82, 1.28, _hash01(gx, gz, salt + 4))
 			var y_off: float = -0.02 if is_flower else -0.04
 			var basis: Basis = _align_to_normal(n, yaw, Vector3(s_xz, s_y, s_xz))
@@ -95,7 +95,7 @@ func _populate_grid(
 func _is_valid_meadow(x: float, z: float) -> bool:
 	if absf(x) > WORLD_LIMIT or absf(z) > WORLD_LIMIT:
 		return false
-	return TerrainData.get_trail_distance(x, z) > TRAIL_CLEAR
+	return TerrainData.get_fast_trail_distance(x, z) > TRAIL_CLEAR
 
 func _create_layer(
 	node_name: String, mesh: Mesh, mat: Material, capacity: int, use_colors: bool
@@ -111,6 +111,7 @@ func _create_layer(
 	inst.multimesh = mm
 	inst.material_override = mat
 	inst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	inst.visibility_range_end = 44.0
 	inst.custom_aabb = AABB(Vector3(-220.0, -40.0, -220.0), Vector3(440.0, 120.0, 440.0))
 	add_child(inst)
 	return mm

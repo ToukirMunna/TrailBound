@@ -1,0 +1,10 @@
+CC0 1.0 Public Domain 3D Assets in assets/models/:
+
+- tree_birch_q.glb, tree_oak_q.glb, tree_pine_q.glb, bush_q.glb:
+  Quaternius Stylized Nature MegaKit (CC0 1.0 Universal)
+- dog.glb, cow.glb:
+  Quaternius Lowpoly Animated Farm Animal Pack (CC0 1.0 Universal)
+- pine_kenney.glb, oak_kenney.glb, rock_kenney.glb, fence_kenney.glb, log_stack.glb, stump.glb:
+  Kenney Nature Kit (CC0 1.0 Universal)
+- farmhouse.glb, barn.glb:
+  Kenney City Kit Suburban (CC0 1.0 Universal)

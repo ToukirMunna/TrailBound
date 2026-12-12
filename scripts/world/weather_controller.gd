@@ -79,7 +79,9 @@ func _resolve_world_nodes() -> void:
 	_world_env = get_node_or_null("../WorldEnvironment") as WorldEnvironment
 	_sun = get_node_or_null("../DirectionalLight3D") as DirectionalLight3D
 	if _sun != null:
-		_sun.directional_shadow_max_distance = 130.0
+		_sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+		_sun.directional_shadow_max_distance = 70.0
+		_sun.directional_shadow_blend_splits = false
 	if _world_env == null:
 		return
 	if _world_env.environment == null:
@@ -90,7 +92,7 @@ func _resolve_world_nodes() -> void:
 	_env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	_env.tonemap_exposure = 0.92
 	_env.fog_enabled = true
-	_env.glow_enabled = true
+	_env.glow_enabled = false
 	if _env.sky == null:
 		_env.sky = Sky.new()
 	if _env.sky.sky_material is ProceduralSkyMaterial:
@@ -123,7 +125,7 @@ func _update_particle_follow(delta: float) -> void:
 	if not _has_bike_pos:
 		return
 	_follow_pos = _follow_pos.lerp(_bike_pos, clampf(delta * FOLLOW_LERP_SPEED, 0.0, 1.0))
-	var ground_y: float = TerrainData.get_height(_follow_pos.x, _follow_pos.z)
+	var ground_y: float = TerrainData.get_fast_height(_follow_pos.x, _follow_pos.z)
 	_rain_particles.global_position = Vector3(_follow_pos.x, _follow_pos.y + 13.0, _follow_pos.z)
 	_ripple_particles.global_position = Vector3(_follow_pos.x, ground_y + 0.08, _follow_pos.z)
 	_mote_particles.global_position = Vector3(_follow_pos.x, _follow_pos.y + 2.5, _follow_pos.z)
@@ -149,6 +151,7 @@ func _apply_visual_state(s: Dictionary) -> void:
 		_env.ambient_light_color = s["ambient_color"] as Color
 		_env.ambient_light_sky_contribution = float(s["ambient_sky"])
 		_env.ambient_light_energy = float(s["ambient_energy"])
+		_env.glow_enabled = false
 		_env.glow_intensity = float(s["glow_intensity"])
 		_env.glow_bloom = float(s["glow_bloom"])
 	if _sun != null:
@@ -181,7 +184,7 @@ func _make_box_emitter(node_name: String, count: int, life: float, extents: Vect
 	return p
 
 func _create_rain_particles() -> CPUParticles3D:
-	var p: CPUParticles3D = _make_box_emitter("RainStreaks", 260, 0.85, Vector3(16.0, 2.0, 16.0))
+	var p: CPUParticles3D = _make_box_emitter("RainStreaks", 180, 0.85, Vector3(16.0, 2.0, 16.0))
 	p.direction = Vector3(0.22, -1.0, 0.14).normalized()
 	p.spread = 3.0
 	p.gravity = Vector3(1.8, -14.0, 1.0)
