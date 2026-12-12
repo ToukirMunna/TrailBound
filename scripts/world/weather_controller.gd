@@ -6,33 +6,36 @@ const TerrainData = preload("res://scripts/world/terrain_data.gd")
 
 const TRANSITION_DURATION: float = 2.5
 const FOLLOW_LERP_SPEED: float = 10.0
-const COLOR_KEYS: Array[String] = ["sky_top", "sky_horizon", "ground_horizon", "ground_bottom", "sun_color", "fog_color"]
-const FLOAT_KEYS: Array[String] = ["sun_energy", "fog_density", "fog_aerial", "ambient_energy", "glow_intensity", "glow_bloom"]
+const COLOR_KEYS: Array[String] = ["sky_top", "sky_horizon", "ground_horizon", "ground_bottom", "sun_color", "fog_color", "ambient_color"]
+const FLOAT_KEYS: Array[String] = ["sun_energy", "fog_density", "fog_aerial", "ambient_sky", "ambient_energy", "glow_intensity", "glow_bloom"]
 
 const PRESETS: Array[Dictionary] = [
 	{
 		"name": "Sunny", "is_dark": false, "is_rain": false,
-		"sky_top": Color("#478CE0"), "sky_horizon": Color("#B8DAF2"),
-		"ground_horizon": Color("#8AA384"), "ground_bottom": Color("#4D6048"),
-		"sun_color": Color(1.0, 0.96, 0.86), "sun_energy": 1.35, "sun_rot": Vector3(-42.0, -35.0, 0.0),
-		"fog_color": Color("#B4D4EC"), "fog_density": 0.0022, "fog_aerial": 0.65,
-		"ambient_energy": 0.65, "glow_intensity": 0.35, "glow_bloom": 0.12,
+		"sky_top": Color(0.18, 0.43, 0.82), "sky_horizon": Color(0.66, 0.80, 0.92),
+		"ground_horizon": Color(0.46, 0.62, 0.44), "ground_bottom": Color(0.15, 0.28, 0.12),
+		"sun_color": Color(1.0, 0.95, 0.82), "sun_energy": 1.02, "sun_rot": Vector3(-42.0, -35.0, 0.0),
+		"fog_color": Color(0.68, 0.79, 0.89), "fog_density": 0.0014, "fog_aerial": 0.30,
+		"ambient_color": Color(0.24, 0.36, 0.52), "ambient_sky": 0.42, "ambient_energy": 0.72,
+		"glow_intensity": 0.25, "glow_bloom": 0.03,
 	},
 	{
 		"name": "Sunset", "is_dark": true, "is_rain": false,
-		"sky_top": Color("#2F3B6E"), "sky_horizon": Color("#F09052"),
-		"ground_horizon": Color("#945C42"), "ground_bottom": Color("#32252A"),
-		"sun_color": Color(1.0, 0.66, 0.36), "sun_energy": 1.15, "sun_rot": Vector3(-14.0, -68.0, 0.0),
-		"fog_color": Color("#E38C56"), "fog_density": 0.0032, "fog_aerial": 0.55,
-		"ambient_energy": 0.45, "glow_intensity": 0.55, "glow_bloom": 0.22,
+		"sky_top": Color(0.14, 0.20, 0.44), "sky_horizon": Color(0.88, 0.46, 0.24),
+		"ground_horizon": Color(0.48, 0.28, 0.20), "ground_bottom": Color(0.14, 0.10, 0.12),
+		"sun_color": Color(1.0, 0.58, 0.28), "sun_energy": 0.94, "sun_rot": Vector3(-14.0, -68.0, 0.0),
+		"fog_color": Color(0.76, 0.44, 0.26), "fog_density": 0.0024, "fog_aerial": 0.35,
+		"ambient_color": Color(0.32, 0.22, 0.30), "ambient_sky": 0.38, "ambient_energy": 0.52,
+		"glow_intensity": 0.36, "glow_bloom": 0.06,
 	},
 	{
 		"name": "Rainstorm", "is_dark": true, "is_rain": true,
-		"sky_top": Color("#1D2434"), "sky_horizon": Color("#364256"),
-		"ground_horizon": Color("#2D3746"), "ground_bottom": Color("#19202B"),
-		"sun_color": Color(0.62, 0.72, 0.88), "sun_energy": 0.48, "sun_rot": Vector3(-34.0, -25.0, 0.0),
-		"fog_color": Color("#3E4C61"), "fog_density": 0.0062, "fog_aerial": 0.45,
-		"ambient_energy": 0.32, "glow_intensity": 0.40, "glow_bloom": 0.16,
+		"sky_top": Color(0.10, 0.14, 0.22), "sky_horizon": Color(0.22, 0.28, 0.38),
+		"ground_horizon": Color(0.16, 0.21, 0.26), "ground_bottom": Color(0.08, 0.11, 0.15),
+		"sun_color": Color(0.58, 0.68, 0.84), "sun_energy": 0.46, "sun_rot": Vector3(-34.0, -25.0, 0.0),
+		"fog_color": Color(0.26, 0.33, 0.43), "fog_density": 0.0046, "fog_aerial": 0.32,
+		"ambient_color": Color(0.18, 0.24, 0.34), "ambient_sky": 0.35, "ambient_energy": 0.44,
+		"glow_intensity": 0.24, "glow_bloom": 0.04,
 	},
 ]
 
@@ -75,6 +78,8 @@ func _process(delta: float) -> void:
 func _resolve_world_nodes() -> void:
 	_world_env = get_node_or_null("../WorldEnvironment") as WorldEnvironment
 	_sun = get_node_or_null("../DirectionalLight3D") as DirectionalLight3D
+	if _sun != null:
+		_sun.directional_shadow_max_distance = 130.0
 	if _world_env == null:
 		return
 	if _world_env.environment == null:
@@ -82,6 +87,8 @@ func _resolve_world_nodes() -> void:
 	_env = _world_env.environment
 	_env.background_mode = Environment.BG_SKY
 	_env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	_env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	_env.tonemap_exposure = 0.92
 	_env.fog_enabled = true
 	_env.glow_enabled = true
 	if _env.sky == null:
@@ -139,6 +146,8 @@ func _apply_visual_state(s: Dictionary) -> void:
 		_env.fog_light_color = s["fog_color"] as Color
 		_env.fog_density = float(s["fog_density"])
 		_env.fog_aerial_perspective = float(s["fog_aerial"])
+		_env.ambient_light_color = s["ambient_color"] as Color
+		_env.ambient_light_sky_contribution = float(s["ambient_sky"])
 		_env.ambient_light_energy = float(s["ambient_energy"])
 		_env.glow_intensity = float(s["glow_intensity"])
 		_env.glow_bloom = float(s["glow_bloom"])
