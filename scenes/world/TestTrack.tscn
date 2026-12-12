@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/test_track.gd" id="1_track"]
 [ext_resource type="Script" path="res://scripts/world/terrain_builder.gd" id="2_terrain"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://scripts/world/world_landmarks.gd" id="4_landmarks"]
 [ext_resource type="Script" path="res://scripts/world/trail_checkpoints.gd" id="5_checkpoints"]
 [ext_resource type="Script" path="res://scripts/world/ambient_audio.gd" id="6_audio"]
+[ext_resource type="Script" path="res://scripts/world/weather_controller.gd" id="7_weather"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_day"]
 sky_top_color = Color(0.28, 0.55, 0.88, 1)
@@ -60,3 +61,6 @@ script = ExtResource("5_checkpoints")
 
 [node name="AmbientAudio" type="Node" parent="."]
 script = ExtResource("6_audio")
+
+[node name="WeatherController" type="Node3D" parent="."]
+script = ExtResource("7_weather")
