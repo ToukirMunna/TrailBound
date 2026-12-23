@@ -1,0 +1,74 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/test_track.gd" id="1_track"]
+[ext_resource type="Script" path="res://scripts/world/terrain_builder.gd" id="2_terrain"]
+[ext_resource type="Script" path="res://scripts/world/foliage_scatter.gd" id="3_foliage"]
+[ext_resource type="Script" path="res://scripts/world/world_landmarks.gd" id="4_landmarks"]
+[ext_resource type="Script" path="res://scripts/world/trail_checkpoints.gd" id="5_checkpoints"]
+[ext_resource type="Script" path="res://scripts/world/ambient_audio.gd" id="6_audio"]
+[ext_resource type="Script" path="res://scripts/world/weather_controller.gd" id="7_weather"]
+[ext_resource type="Script" path="res://scripts/world/grass_field.gd" id="8_grass"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_day"]
+sky_top_color = Color(0.18, 0.43, 0.82, 1)
+sky_horizon_color = Color(0.66, 0.8, 0.92, 1)
+ground_bottom_color = Color(0.15, 0.28, 0.12, 1)
+ground_horizon_color = Color(0.46, 0.62, 0.44, 1)
+sun_angle_max = 28.0
+
+[sub_resource type="Sky" id="Sky_day"]
+sky_material = SubResource("ProceduralSkyMaterial_day")
+
+[sub_resource type="Environment" id="Environment_day"]
+background_mode = 2
+sky = SubResource("Sky_day")
+ambient_light_source = 3
+ambient_light_color = Color(0.24, 0.36, 0.52, 1)
+ambient_light_sky_contribution = 0.42
+ambient_light_energy = 0.72
+tonemap_mode = 2
+tonemap_exposure = 0.92
+glow_enabled = false
+glow_intensity = 0.25
+glow_strength = 0.8
+glow_bloom = 0.03
+fog_enabled = true
+fog_light_color = Color(0.68, 0.79, 0.89, 1)
+fog_density = 0.0014
+fog_aerial_perspective = 0.3
+
+[node name="TestTrack" type="Node3D"]
+script = ExtResource("1_track")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_day")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 40, 0)
+light_color = Color(1, 0.95, 0.82, 1)
+light_energy = 1.02
+shadow_enabled = true
+directional_shadow_mode = 1
+directional_shadow_max_distance = 70.0
+directional_shadow_blend_splits = false
+
+[node name="TerrainBuilder" type="Node3D" parent="."]
+script = ExtResource("2_terrain")
+
+[node name="GrassField" type="Node3D" parent="."]
+script = ExtResource("8_grass")
+
+[node name="FoliageScatter" type="Node3D" parent="."]
+script = ExtResource("3_foliage")
+
+[node name="WorldLandmarks" type="Node3D" parent="."]
+script = ExtResource("4_landmarks")
+
+[node name="TrailCheckpoints" type="Node3D" parent="."]
+script = ExtResource("5_checkpoints")
+
+[node name="AmbientAudio" type="Node" parent="."]
+script = ExtResource("6_audio")
+
+[node name="WeatherController" type="Node3D" parent="."]
+script = ExtResource("7_weather")

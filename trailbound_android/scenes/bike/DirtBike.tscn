@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/bike/dirt_bike.gd" id="1_bike"]
+[ext_resource type="Script" path="res://scripts/bike/bike_visuals.gd" id="2_visuals"]
+[ext_resource type="Script" path="res://scripts/bike/bike_audio.gd" id="3_audio"]
+[ext_resource type="Script" path="res://scripts/bike/bike_vfx.gd" id="4_vfx"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_chassis"]
+size = Vector3(0.5, 0.7, 1.55)
+
+[node name="DirtBike" type="RigidBody3D"]
+mass = 115.0
+can_sleep = false
+contact_monitor = true
+max_contacts_reported = 4
+linear_damp = 0.08
+angular_damp = 1.5
+script = ExtResource("1_bike")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.64, 0)
+shape = SubResource("BoxShape3D_chassis")
+
+[node name="FrontRay" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -0.68)
+target_position = Vector3(0, -0.82, 0)
+
+[node name="RearRay" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0.68)
+target_position = Vector3(0, -0.82, 0)
+
+[node name="VisualPivot" type="Node3D" parent="."]
+script = ExtResource("2_visuals")
+
+[node name="BikeAudio" type="Node" parent="."]
+script = ExtResource("3_audio")
+
+[node name="BikeVFX" type="Node3D" parent="."]
+script = ExtResource("4_vfx")
